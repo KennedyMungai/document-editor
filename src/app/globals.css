@@ -149,7 +149,7 @@ ul[data-type="taskList"] {
   padding: 0;
 
   li {
-    align-items: flex-start;
+    align-items: center;
     display: flex;
 
     >label {
