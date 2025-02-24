@@ -235,7 +235,7 @@ table {
   }
 
   .selectedCell:after {
-    background: #c7c7c8;
+    background: #363649;
     content: "";
     left: 0;
     right: 0;
