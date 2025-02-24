@@ -8,7 +8,7 @@ const DocumentPage = async ({ params }: Props) => {
 	const { documentId } = await params;
 
 	return (
-		<div>
+		<div className="min-h-screen bg-[#FAFBFD]">
 			<Editor documentId={documentId} />
 		</div>
 	);
