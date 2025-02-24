@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "@tiptap/extension-image";
 import Table from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
@@ -32,6 +33,7 @@ export const Editor = ({ documentId }: Props) => {
 			TableCell,
 			TableHeader,
 			TableRow,
+			Image,
 		],
 		content: "<p>Hello Kitty</p>",
 	});
