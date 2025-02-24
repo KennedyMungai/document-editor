@@ -12,7 +12,7 @@ export const Editor = ({ documentId }: Props) => {
 		editorProps: {
 			attributes: {
 				class:
-					"focus:outline-none border print:border-0 bg-white border-[#C7C7C7]/40 focus:border-blue-500/50 flex flex-col min-h-[1054px] w-[816px] py-10 pr-14 cursor-text shadow-md print:shadow-none",
+					"focus:outline-none border print:border-0 bg-white border-[#C7C7C7]/40 focus:border-blue-500/50 flex flex-col min-h-[1054px] w-[816px] py-10 pr-14 cursor-text shadow-md print:shadow-none transition-colors duration-300",
 				style: "padding-left: 56px; padding-right: 56px",
 			},
 		},
