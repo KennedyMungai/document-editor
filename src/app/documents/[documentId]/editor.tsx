@@ -1,5 +1,9 @@
 "use client";
 
+import Table from "@tiptap/extension-table";
+import TableCell from "@tiptap/extension-table-cell";
+import TableHeader from "@tiptap/extension-table-header";
+import TableRow from "@tiptap/extension-table-row";
 import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import { EditorContent, useEditor } from "@tiptap/react";
@@ -24,6 +28,10 @@ export const Editor = ({ documentId }: Props) => {
 				nested: true,
 			}),
 			TaskList,
+			Table,
+			TableCell,
+			TableHeader,
+			TableRow,
 		],
 		content: "<p>Hello Kitty</p>",
 	});
