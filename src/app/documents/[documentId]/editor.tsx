@@ -1,5 +1,7 @@
 "use client";
 
+import TaskItem from "@tiptap/extension-task-item";
+import TaskList from "@tiptap/extension-task-list";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 
@@ -16,7 +18,7 @@ export const Editor = ({ documentId }: Props) => {
 				style: "padding-left: 56px; padding-right: 56px",
 			},
 		},
-		extensions: [StarterKit],
+		extensions: [StarterKit, TaskItem, TaskList],
 		content: "<p>Hello Kitty</p>",
 	});
 
