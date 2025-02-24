@@ -18,7 +18,13 @@ export const Editor = ({ documentId }: Props) => {
 				style: "padding-left: 56px; padding-right: 56px",
 			},
 		},
-		extensions: [StarterKit, TaskItem, TaskList],
+		extensions: [
+			StarterKit,
+			TaskItem.configure({
+				nested: true,
+			}),
+			TaskList,
+		],
 		content: "<p>Hello Kitty</p>",
 	});
 
