@@ -3,6 +3,7 @@
 import {
 	BoldIcon,
 	ItalicIcon,
+	ListTodoIcon,
 	LucideIcon,
 	MessageSquarePlusIcon,
 	PrinterIcon,
@@ -80,6 +81,12 @@ export const Toolbar = () => {
 				icon: MessageSquarePlusIcon,
 				onClick: () => console.log("TODO: Comment"),
 				isActive: false, // TODO: Enable this functionality
+			},
+			{
+				label: "List Todo",
+				icon: ListTodoIcon,
+				onClick: () => editor?.chain().focus().toggleTaskList().run(),
+				isActive: editor?.isActive("taskList"),
 			},
 		],
 	];
