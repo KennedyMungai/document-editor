@@ -69,7 +69,7 @@ export const Toolbar = () => {
 			{
 				label: "Underline",
 				icon: UnderlineIcon,
-				onClick: () => editor?.commands.toggleUnderline(),
+				onClick: () => editor?.chain().focus().toggleUnderline().run(),
 				isActive: editor?.isActive("underline"),
 			},
 		],
