@@ -1,12 +1,14 @@
 "use client";
 
 import {
+	BoldIcon,
 	LucideIcon,
 	PrinterIcon,
 	Redo2Icon,
 	SpellCheckIcon,
 	Undo2Icon,
 } from "lucide-react";
+import { Separator } from "~/components/ui/separator";
 import { cn } from "~/lib/utils";
 import { useEditorStore } from "~/store/use-editor-store";
 
@@ -49,6 +51,13 @@ export const Toolbar = () => {
 				},
 			},
 		],
+		[
+			{
+				label: "Bold",
+				icon: BoldIcon,
+				onClick: () => editor?.chain().focus().toggleBold().run(),
+			},
+		],
 	];
 
 	return (
@@ -56,6 +65,7 @@ export const Toolbar = () => {
 			{sections[0].map((item) => (
 				<ToolbarButton key={item.label} {...item} />
 			))}
+			<Separator />
 		</div>
 	);
 };
