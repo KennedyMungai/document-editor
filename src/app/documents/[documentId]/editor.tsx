@@ -38,6 +38,7 @@ export const Editor = ({ documentId }: Props) => {
 			Dropcursor,
 		],
 		content: "<p>Hello Kitty</p>",
+		immediatelyRender: false,
 	});
 
 	return (
