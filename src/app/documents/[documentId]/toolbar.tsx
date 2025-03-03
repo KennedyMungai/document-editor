@@ -56,6 +56,7 @@ export const Toolbar = () => {
 				label: "Bold",
 				icon: BoldIcon,
 				onClick: () => editor?.chain().focus().toggleBold().run(),
+				isActive: editor?.isActive("bold"),
 			},
 		],
 	];
@@ -66,6 +67,11 @@ export const Toolbar = () => {
 				<ToolbarButton key={item.label} {...item} />
 			))}
 			<Separator orientation="vertical" className="h-6 bg-neutral-300" />
+			{/* TODO: Font family */}
+			<Separator orientation="vertical" className="h-6 bg-neutral-300" />
+			{/* TODO: Font size */}
+			<Separator orientation="vertical" className="h-6 bg-neutral-300" />
+			{/* TODO: Heading */}
 			{sections[1].map((item) => (
 				<ToolbarButton key={item.label} {...item} />
 			))}
