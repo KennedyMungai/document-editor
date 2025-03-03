@@ -4,6 +4,7 @@ import {
 	BoldIcon,
 	ItalicIcon,
 	LucideIcon,
+	MessageSquarePlusIcon,
 	PrinterIcon,
 	Redo2Icon,
 	SpellCheckIcon,
@@ -73,6 +74,14 @@ export const Toolbar = () => {
 				isActive: editor?.isActive("underline"),
 			},
 		],
+		[
+			{
+				label: "Comment",
+				icon: MessageSquarePlusIcon,
+				onClick: () => console.log("TODO: Comment"),
+				isActive: false, // TODO: Enable this functionality
+			},
+		],
 	];
 
 	return (
@@ -87,6 +96,17 @@ export const Toolbar = () => {
 			<Separator orientation="vertical" className="h-6 bg-neutral-300" />
 			{/* TODO: Heading */}
 			{sections[1].map((item) => (
+				<ToolbarButton key={item.label} {...item} />
+			))}
+			{/* TODO: Text color */}
+			{/* TODO: Highlight color */}
+			<Separator orientation="vertical" className="h-6 bg-neutral-300" />
+			{/* TODO: Link */}
+			{/* TODO: Image */}
+			{/* TODO: Align */}
+			{/* TODO: Line Height */}
+			{/* TODO: List */}
+			{sections[2].map((item) => (
 				<ToolbarButton key={item.label} {...item} />
 			))}
 		</div>
