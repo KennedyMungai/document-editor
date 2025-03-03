@@ -37,6 +37,9 @@ export const Editor = () => {
 		onCreate: ({ editor }) => {
 			setEditor(editor);
 		},
+		onDestroy: () => {
+			setEditor(null);
+		},
 		content: "<p>Hello Kitty</p>",
 		immediatelyRender: false,
 	});
