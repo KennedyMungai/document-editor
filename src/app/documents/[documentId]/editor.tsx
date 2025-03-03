@@ -10,6 +10,7 @@ import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
+import ImageResize from "tiptap-extension-resize-image";
 
 type Props = {
 	documentId: string;
@@ -36,6 +37,7 @@ export const Editor = ({ documentId }: Props) => {
 			TableRow,
 			Image,
 			Dropcursor,
+			ImageResize,
 		],
 		content: "<p>Hello Kitty</p>",
 		immediatelyRender: false,
