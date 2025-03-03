@@ -2,6 +2,7 @@
 
 import {
 	BoldIcon,
+	ItalicIcon,
 	LucideIcon,
 	PrinterIcon,
 	Redo2Icon,
@@ -57,6 +58,12 @@ export const Toolbar = () => {
 				icon: BoldIcon,
 				onClick: () => editor?.chain().focus().toggleBold().run(),
 				isActive: editor?.isActive("bold"),
+			},
+			{
+				label: "Italic",
+				icon: ItalicIcon,
+				onClick: () => editor?.chain().focus().toggleItalic().run(),
+				isActive: editor?.isActive("italic"),
 			},
 		],
 	];
