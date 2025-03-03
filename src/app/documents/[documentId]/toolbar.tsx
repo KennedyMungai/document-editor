@@ -2,8 +2,13 @@
 
 import { LucideIcon, Undo2Icon } from "lucide-react";
 import { cn } from "~/lib/utils";
+import { useEditorStore } from "~/store/use-editor-store";
 
 export const Toolbar = () => {
+	const { editor } = useEditorStore();
+
+	console.log(editor);
+
 	const sections: {
 		label: string;
 		icon: LucideIcon;
