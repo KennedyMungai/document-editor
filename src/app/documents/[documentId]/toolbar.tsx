@@ -7,6 +7,7 @@ import {
 	PrinterIcon,
 	Redo2Icon,
 	SpellCheckIcon,
+	UnderlineIcon,
 	Undo2Icon,
 } from "lucide-react";
 import { Separator } from "~/components/ui/separator";
@@ -64,6 +65,12 @@ export const Toolbar = () => {
 				icon: ItalicIcon,
 				onClick: () => editor?.chain().focus().toggleItalic().run(),
 				isActive: editor?.isActive("italic"),
+			},
+			{
+				label: "Underline",
+				icon: UnderlineIcon,
+				onClick: () => editor?.commands.toggleUnderline(),
+				isActive: editor?.isActive("underline"),
 			},
 		],
 	];
