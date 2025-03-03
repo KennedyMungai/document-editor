@@ -11,8 +11,11 @@ import TaskList from "@tiptap/extension-task-list";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import ImageResize from "tiptap-extension-resize-image";
+import { useEditorStore } from "~/store/use-editor-store";
 
 export const Editor = () => {
+	const { setEditor } = useEditorStore();
+
 	const editor = useEditor({
 		editorProps: {
 			attributes: {
@@ -35,6 +38,9 @@ export const Editor = () => {
 			Dropcursor,
 			ImageResize,
 		],
+		onCreate: ({ editor }) => {
+			setEditor(editor);
+		},
 		content: "<p>Hello Kitty</p>",
 		immediatelyRender: false,
 	});
