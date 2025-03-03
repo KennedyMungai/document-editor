@@ -40,6 +40,24 @@ export const Editor = () => {
 		onDestroy: () => {
 			setEditor(null);
 		},
+		onUpdate: ({ editor }) => {
+			setEditor(editor);
+		},
+		onSelectionUpdate: ({ editor }) => {
+			setEditor(editor);
+		},
+		onTransaction: ({ editor }) => {
+			setEditor(editor);
+		},
+		onFocus: ({ editor }) => {
+			setEditor(editor);
+		},
+		onBlur: ({ editor }) => {
+			setEditor(editor);
+		},
+		onContentError: ({ editor }) => {
+			setEditor(editor);
+		},
 		content: "<p>Hello Kitty</p>",
 		immediatelyRender: false,
 	});
