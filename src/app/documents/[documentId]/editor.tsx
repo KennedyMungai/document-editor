@@ -1,5 +1,6 @@
 "use client";
 
+import Dropcursor from "@tiptap/extension-dropcursor";
 import Image from "@tiptap/extension-image";
 import Table from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
@@ -34,6 +35,7 @@ export const Editor = ({ documentId }: Props) => {
 			TableHeader,
 			TableRow,
 			Image,
+			Dropcursor,
 		],
 		content: "<p>Hello Kitty</p>",
 	});
