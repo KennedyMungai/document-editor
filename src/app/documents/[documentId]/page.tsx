@@ -11,7 +11,7 @@ const DocumentPage = async ({ params }: Props) => {
 	return (
 		<div className="min-h-screen bg-[#FAFBFD]">
 			<Toolbar />
-			<Editor documentId={documentId} />
+			<Editor />
 		</div>
 	);
 };

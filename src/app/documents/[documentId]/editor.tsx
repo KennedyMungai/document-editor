@@ -12,11 +12,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import ImageResize from "tiptap-extension-resize-image";
 
-type Props = {
-	documentId: string;
-};
-
-export const Editor = ({ documentId }: Props) => {
+export const Editor = () => {
 	const editor = useEditor({
 		editorProps: {
 			attributes: {
