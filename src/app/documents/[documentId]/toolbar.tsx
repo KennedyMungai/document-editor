@@ -160,6 +160,7 @@ const FontFamilyButton = () => {
 				{fonts.map(({ label, value }) => (
 					<button
 						key={value}
+						onClick={() => editor?.chain().focus().setFontFamily(value).run()}
 						className={cn(
 							"flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
 							editor?.getAttributes("textStyle").FontFamily === value &&
