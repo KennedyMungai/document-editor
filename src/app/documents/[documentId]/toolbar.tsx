@@ -17,6 +17,7 @@ import {
 import {
 	DropdownMenu,
 	DropdownMenuContent,
+	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu";
 import { Separator } from "~/components/ui/separator";
@@ -151,26 +152,26 @@ const FontFamilyButton = () => {
 						"h-7 w-[120px] shrink-0 flex items-center justify-between rounded-sm hover:bg-neutral-200/80 px-1.5 overflow-hidden text-sm"
 					}>
 					<span className="truncate">
-						{editor?.getAttributes("textStyle").FontFamily || "Arial"}
+						{editor?.getAttributes("textStyle").fontFamily}
 					</span>
 					<ChevronDownIcon className="ml-2 size-4 shrink-0" />
 				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-1 flex flex-col gap-y-1">
 				{fonts.map(({ label, value }) => (
-					<button
+					<DropdownMenuItem
 						key={value}
 						onClick={() => editor?.chain().focus().setFontFamily(value).run()}
 						className={cn(
 							"flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
-							editor?.getAttributes("textStyle").FontFamily === value &&
+							editor?.getAttributes("textStyle").fontFamily === value &&
 								"bg-neutral-200/80",
 						)}
 						style={{
 							fontFamily: value,
 						}}>
 						<span className="text-sm">{label}</span>
-					</button>
+					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>
 		</DropdownMenu>
