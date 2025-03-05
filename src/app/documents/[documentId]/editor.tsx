@@ -1,7 +1,9 @@
 "use client";
 
+import Color from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
+import Highlight from "@tiptap/extension-highlight";
 import Table from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
@@ -41,6 +43,8 @@ export const Editor = () => {
 			FontFamily,
 			TextStyle,
 			Heading,
+			Highlight,
+			Color,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
