@@ -285,7 +285,7 @@ const TextColorButton = () => {
 					<div className="h-0.5 w-full" style={{ backgroundColor: value }} />
 				</button>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent className="p-2.5">
+			<DropdownMenuContent className="p-0">
 				<SketchPicker color={value} onChange={onChange} />
 			</DropdownMenuContent>
 		</DropdownMenu>
