@@ -1,6 +1,6 @@
 "use client";
 
-import Color from "@tiptap/extension-color";
+import { Color } from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
 import Highlight from "@tiptap/extension-highlight";
