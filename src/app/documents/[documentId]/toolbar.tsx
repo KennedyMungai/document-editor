@@ -296,7 +296,7 @@ const TextColorButton = () => {
 const HighlightColorButton = () => {
 	const { editor } = useEditorStore();
 
-	const value = editor?.getAttributes("highlight").color;
+	const value = editor?.getAttributes("highlight").color ?? "#FFFFFF";
 
 	const onChange = (color: ColorResult) =>
 		editor?.chain().focus().setHighlight({ color: color.hex }).run();
