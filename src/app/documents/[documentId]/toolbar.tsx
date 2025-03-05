@@ -1,5 +1,6 @@
 "use client";
 
+import { type Level } from "@tiptap/extension-heading";
 import {
 	BoldIcon,
 	ChevronDownIcon,
@@ -216,6 +217,17 @@ const HeadingLevelButton = () => {
 					<button
 						key={value}
 						style={{ fontSize }}
+						onClick={() => {
+							if (value === 0) {
+								editor?.chain().focus().setParagraph().run();
+							} else {
+								editor
+									?.chain()
+									.focus()
+									.toggleHeading({ level: value as Level })
+									.run();
+							}
+						}}
 						className={cn(
 							"flex items-center gap-x-2 px-2 py-1 rounded-sm hover:bg-neutral-200/80",
 							(value === 0 && !editor?.isActive("heading")) ||
