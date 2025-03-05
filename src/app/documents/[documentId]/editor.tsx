@@ -48,7 +48,11 @@ export const Editor = () => {
 				multicolor: true,
 			}),
 			Color,
-			Link,
+			Link.configure({
+				openOnClick: false,
+				autolink: true,
+				defaultProtocol: "https",
+			}),
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
