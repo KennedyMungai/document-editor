@@ -43,7 +43,9 @@ export const Editor = () => {
 			FontFamily,
 			TextStyle,
 			Heading,
-			Highlight,
+			Highlight.configure({
+				multicolor: true,
+			}),
 			Color,
 		],
 		onCreate: ({ editor }) => {
