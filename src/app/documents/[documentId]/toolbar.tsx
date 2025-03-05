@@ -296,6 +296,8 @@ const TextColorButton = () => {
 const HighlightColorButton = () => {
 	const { editor } = useEditorStore();
 
+	const value = editor?.getAttributes("highlight").color;
+
 	const onChange = (color: ColorResult) =>
 		editor?.chain().focus().setHighlight({ color: color.hex }).run();
 
@@ -310,7 +312,7 @@ const HighlightColorButton = () => {
 				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-0">
-				<SketchPicker onChange={onChange} />
+				<SketchPicker onChange={onChange} color={value} />
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
