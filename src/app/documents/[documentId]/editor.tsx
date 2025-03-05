@@ -1,6 +1,7 @@
 "use client";
 
 import FontFamily from "@tiptap/extension-font-family";
+import Heading from "@tiptap/extension-heading";
 import Table from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
@@ -39,6 +40,7 @@ export const Editor = () => {
 			Underline,
 			FontFamily,
 			TextStyle,
+			Heading,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
