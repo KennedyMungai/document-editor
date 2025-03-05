@@ -15,7 +15,7 @@ import {
 	UnderlineIcon,
 	Undo2Icon,
 } from "lucide-react";
-import { CirclePicker, type ColorResult } from "react-color";
+import { SketchPicker, type ColorResult } from "react-color";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -286,7 +286,7 @@ const TextColorButton = () => {
 				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-2.5">
-				<CirclePicker color={value} onChange={onChange} />
+				<SketchPicker color={value} onChange={onChange} />
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
