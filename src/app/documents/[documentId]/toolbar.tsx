@@ -333,7 +333,10 @@ const LinkButton = () => {
 	};
 
 	return (
-		<DropdownMenu>
+		<DropdownMenu
+			onOpenChange={(open) => {
+				if (open) setValue(editor?.getAttributes("link").href ?? "");
+			}}>
 			<DropdownMenuTrigger asChild>
 				<button
 					className={
