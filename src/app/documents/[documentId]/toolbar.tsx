@@ -325,7 +325,7 @@ const HighlightColorButton = () => {
 const LinkButton = () => {
 	const { editor } = useEditorStore();
 
-	const [value, setValue] = useState(editor?.getAttributes("link").href ?? "");
+	const [value, setValue] = useState("");
 
 	const onChange = (href: string) => {
 		editor?.chain().focus().extendMarkRange("link").setLink({ href }).run();
