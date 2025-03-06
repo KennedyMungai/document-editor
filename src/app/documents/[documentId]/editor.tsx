@@ -4,6 +4,7 @@ import { Color } from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
 import Highlight from "@tiptap/extension-highlight";
+import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import Table from "@tiptap/extension-table";
 import TableCell from "@tiptap/extension-table-cell";
@@ -53,6 +54,7 @@ export const Editor = () => {
 				autolink: true,
 				defaultProtocol: "https",
 			}),
+			Image,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
