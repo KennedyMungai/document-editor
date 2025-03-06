@@ -18,6 +18,7 @@ import Underline from "@tiptap/extension-underline";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import ImageResize from "tiptap-extension-resize-image";
+import { FontSizeExtension } from "~/extensions/font-size";
 import { useEditorStore } from "~/store/use-editor-store";
 
 export const Editor = () => {
@@ -59,6 +60,7 @@ export const Editor = () => {
 			TextAlign.configure({
 				types: ["heading", "paragraph"],
 			}),
+			FontSizeExtension,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
