@@ -5,6 +5,13 @@
 		}
 	],
 	"settings": {
-		"cSpell.words": ["Dropcursor", "orderedlist", "selectednode", "tiptap"]
+		"cSpell.words": [
+			"Dropcursor",
+			"nuqs",
+			"orderedlist",
+			"selectednode",
+			"tiptap",
+			"turbopack"
+		]
 	}
 }
