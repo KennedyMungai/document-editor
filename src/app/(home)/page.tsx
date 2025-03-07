@@ -1,5 +1,3 @@
-"use client";
-
 import { Navbar } from "~/app/(home)/navbar";
 import { TemplatesGallery } from "~/app/(home)/templates-gallery";
 
