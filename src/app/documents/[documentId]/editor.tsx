@@ -89,7 +89,6 @@ export const Editor = () => {
 		onContentError: ({ editor }) => {
 			setEditor(editor);
 		},
-		content: "<p>Hello Kitty</p>",
 		immediatelyRender: false,
 	});
 
