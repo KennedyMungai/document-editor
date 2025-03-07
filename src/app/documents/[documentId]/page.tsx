@@ -1,4 +1,5 @@
 import { Editor } from "~/app/documents/[documentId]/editor";
+import { Navbar } from "~/app/documents/[documentId]/navbar";
 import { Toolbar } from "~/app/documents/[documentId]/toolbar";
 
 type Props = {
@@ -10,6 +11,7 @@ const DocumentPage = async ({ params }: Props) => {
 
 	return (
 		<div className="min-h-screen bg-[#FAFBFD]">
+			<Navbar />
 			<Toolbar />
 			<Editor />
 		</div>
