@@ -1,12 +1,15 @@
 "use client";
 
 import { SearchIcon, XIcon } from "lucide-react";
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import { useSearchParam } from "~/hooks/use-search-param";
 
 export const SearchInput = () => {
-	const [value, setValue] = useState("");
+	const [search, setSearch] = useSearchParam();
+
+	const [value, setValue] = useState(search);
 
 	const inputRef = useRef<HTMLInputElement>(null);
 
@@ -14,9 +17,15 @@ export const SearchInput = () => {
 		setValue(e.target.value);
 	};
 
+	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		setSearch(value);
+		inputRef.current?.blur();
+	};
+
 	return (
 		<div className="flex-1 flex items-center justify-center">
-			<form className="relative max-w-[720px] w-full">
+			<form className="relative max-w-[720px] w-full" onSubmit={handleSubmit}>
 				<Input
 					value={value}
 					onChange={handleChange}
@@ -39,6 +48,7 @@ export const SearchInput = () => {
 						className="absolute right-3 top-1/2 -translate-y-1/2 [&_svg]:size-5 rounded-full"
 						onClick={() => {
 							setValue("");
+							setSearch("");
 							inputRef.current?.blur();
 						}}>
 						<XIcon />
