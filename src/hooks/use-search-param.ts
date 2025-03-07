@@ -1,8 +1,7 @@
 import { useQueryState, parseAsString } from "nuqs";
 
-export const useSearchParam = (key: string) => {
-	return useQueryState(
-		key,
+export const useSearchParam = () =>
+	useQueryState(
+		"search",
 		parseAsString.withDefault("").withOptions({ clearOnDefault: true }),
 	);
-};
