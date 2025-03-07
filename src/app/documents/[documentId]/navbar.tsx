@@ -8,7 +8,9 @@ import {
 	FileTextIcon,
 	GlobeIcon,
 	PrinterIcon,
+	Redo2Icon,
 	TrashIcon,
+	Undo2Icon,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -78,7 +80,7 @@ export const Navbar = () => {
 									<MenubarSeparator />
 									<MenubarItem onClick={() => window.print()}>
 										<PrinterIcon className="size-4 mr-2" /> Print{" "}
-										<MenubarShortcut>&#8984; P</MenubarShortcut>
+										<MenubarShortcut>&#8984;P</MenubarShortcut>
 									</MenubarItem>
 								</MenubarContent>
 							</MenubarMenu>
@@ -86,6 +88,16 @@ export const Navbar = () => {
 								<MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
 									Edit
 								</MenubarTrigger>
+								<MenubarContent>
+									<MenubarItem>
+										<Undo2Icon className="size-4 mr-2" /> Undo{" "}
+										<MenubarShortcut>&#8984;Z</MenubarShortcut>
+									</MenubarItem>
+									<MenubarItem>
+										<Redo2Icon className="size-4 mr-2" /> Redo{" "}
+										<MenubarShortcut>&#8984;Y</MenubarShortcut>
+									</MenubarItem>
+								</MenubarContent>
 							</MenubarMenu>
 							<MenubarMenu>
 								<MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
