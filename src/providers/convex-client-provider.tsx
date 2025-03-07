@@ -9,6 +9,7 @@ import {
 } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { ReactNode } from "react";
+import { FullScreenLoader } from "~/components/fullscreen-loader";
 
 type Props = {
 	children: ReactNode;
@@ -28,7 +29,7 @@ export const ConvexClientProvider = ({ children }: Props) => {
 					</div>
 				</Unauthenticated>
 				<AuthLoading>
-					<p className="animate-pulse">Loading...</p>
+					<FullScreenLoader label="Auth loading" />
 				</AuthLoading>
 			</ConvexProviderWithClerk>
 		</ClerkProvider>
