@@ -37,7 +37,10 @@ export const SearchInput = () => {
 						variant={"ghost"}
 						size="icon"
 						className="absolute right-3 top-1/2 -translate-y-1/2 [&_svg]:size-5 rounded-full"
-						onClick={() => setValue("")}>
+						onClick={() => {
+							setValue("");
+							inputRef.current?.blur();
+						}}>
 						<XIcon />
 					</Button>
 				)}
