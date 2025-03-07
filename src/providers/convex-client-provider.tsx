@@ -1,11 +1,11 @@
 "use client";
 
-import { ClerkProvider, useAuth, SignIn } from "@clerk/clerk-react";
+import { ClerkProvider, SignIn, useAuth } from "@clerk/nextjs";
 import {
-	ConvexReactClient,
 	Authenticated,
-	Unauthenticated,
 	AuthLoading,
+	ConvexReactClient,
+	Unauthenticated,
 } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { ReactNode } from "react";
@@ -25,7 +25,7 @@ export const ConvexClientProvider = ({ children }: Props) => {
 				<Authenticated>{children}</Authenticated>
 				<Unauthenticated>
 					<div className="flex flex-col items-center justify-center min-h-screen">
-						<SignIn />
+						<SignIn routing="hash" />
 					</div>
 				</Unauthenticated>
 				<AuthLoading>
