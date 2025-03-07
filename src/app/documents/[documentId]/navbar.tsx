@@ -1,15 +1,20 @@
 "use client";
 
 import {
+	BoldIcon,
 	FileIcon,
 	FileJsonIcon,
 	FilePenIcon,
 	FilePlusIcon,
 	FileTextIcon,
 	GlobeIcon,
+	ItalicIcon,
 	PrinterIcon,
 	Redo2Icon,
+	StrikethroughIcon,
+	TextIcon,
 	TrashIcon,
+	UnderlineIcon,
 	Undo2Icon,
 } from "lucide-react";
 import Image from "next/image";
@@ -119,6 +124,28 @@ export const Navbar = () => {
 								<MenubarTrigger className="text-sm font-normal py-0.5 px-[7px] rounded-sm hover:bg-muted h-auto">
 									Format
 								</MenubarTrigger>
+								<MenubarContent>
+									<MenubarSub>
+										<MenubarSubTrigger>
+											<TextIcon className="size-4 mr-2" /> Text
+										</MenubarSubTrigger>
+										<MenubarSubContent>
+											<MenubarItem>
+												<BoldIcon className="size-4 mr-2" /> Bold
+											</MenubarItem>
+											<MenubarItem>
+												<ItalicIcon className="size-4 mr-2" /> Italic
+											</MenubarItem>
+											<MenubarItem>
+												<UnderlineIcon className="size-4 mr-2" /> Underline
+											</MenubarItem>
+											<MenubarItem>
+												<StrikethroughIcon className="size-4 mr-2" />{" "}
+												Strikethrough
+											</MenubarItem>
+										</MenubarSubContent>
+									</MenubarSub>
+								</MenubarContent>
 							</MenubarMenu>
 						</Menubar>
 					</div>
