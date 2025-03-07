@@ -62,10 +62,7 @@ export const Editor = () => {
 				types: ["heading", "paragraph"],
 			}),
 			FontSizeExtension,
-			LineHeightExtension.configure({
-				types: ["heading", "paragraph"],
-				defaultLineHeight: "normal",
-			}),
+			LineHeightExtension,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
