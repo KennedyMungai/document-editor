@@ -145,6 +145,7 @@ export const Navbar = () => {
 											</MenubarItem>
 											<MenubarItem>
 												<StrikethroughIcon className="size-4 mr-2" />{" "}
+												{/* HACK: For properly spacing the strikethrough markup */}
 												Strikethrough &nbsp; &nbsp;{" "}
 												<MenubarShortcut>&#8984;S</MenubarShortcut>
 											</MenubarItem>
