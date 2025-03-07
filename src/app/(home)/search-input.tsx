@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
+import { SearchIcon, XIcon } from "lucide-react";
 import { ChangeEvent, useRef, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
@@ -31,6 +31,16 @@ export const SearchInput = () => {
 					className="absolute left-3 top-1/2 -translate-y-1/2 [&_svg]:size-5 rounded-full">
 					<SearchIcon />
 				</Button>
+				{value && (
+					<Button
+						type="button"
+						variant={"ghost"}
+						size="icon"
+						className="absolute right-3 top-1/2 -translate-y-1/2 [&_svg]:size-5 rounded-full"
+						onClick={() => setValue("")}>
+						<XIcon />
+					</Button>
+				)}
 			</form>
 		</div>
 	);
