@@ -46,3 +46,14 @@ export const removeById = mutation({
 		return await ctx.db.delete(args.documentId);
 	},
 });
+
+export const updateById = mutation({
+	args: { documentId: v.id("documents"), title: v.string() },
+	handler: async (ctx, args) => {
+		const user = await ctx.auth.getUserIdentity();
+
+		if (!user) throw new ConvexError("Unauthorized");
+
+		return await ctx.db.patch(args.documentId, { title: args.title });
+	},
+});
