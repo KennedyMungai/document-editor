@@ -1,15 +1,19 @@
 import { format } from "date-fns";
-import { Building2Icon, CircleUserIcon, MoreVerticalIcon } from "lucide-react";
+import { Building2Icon, CircleUserIcon } from "lucide-react";
 import { SiGoogledocs } from "react-icons/si";
-import { Button } from "~/components/ui/button";
+import { ProjectOptions } from "~/app/(home)/project-options";
 import { TableCell, TableRow } from "~/components/ui/table";
-import { Doc } from "../../../convex/_generated/dataModel";
+import { Doc, Id } from "../../../convex/_generated/dataModel";
 
 type Props = {
 	document: Doc<"documents">;
 };
 
 export const DocumentRow = ({ document }: Props) => {
+	const onNewTabClick = (id: Id<"documents">) => {
+		window.open(`/documents/${id}`, "_blank");
+	};
+
 	return (
 		<TableRow className="cursor-pointer">
 			<TableCell className="w-[50px]">
@@ -28,9 +32,11 @@ export const DocumentRow = ({ document }: Props) => {
 				{format(new Date(document._creationTime), "do MMMM yyyy")}
 			</TableCell>
 			<TableCell className="flex justify-end">
-				<Button variant={"ghost"} size="icon" className="rounded-full">
-					<MoreVerticalIcon className="size-5" />
-				</Button>
+				<ProjectOptions
+					documentId={document._id}
+					title={document.title}
+					onNewTab={onNewTabClick}
+				/>
 			</TableCell>
 		</TableRow>
 	);
