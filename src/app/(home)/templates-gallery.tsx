@@ -45,6 +45,7 @@ export const TemplatesGallery = () => {
 									)}>
 									<button
 										disabled={isCreating}
+										// TODO: Add the proper initial content for templates
 										onClick={() => onTemplateClick(label, "")}
 										style={{
 											backgroundImage: `url(${imageUrl})`,
