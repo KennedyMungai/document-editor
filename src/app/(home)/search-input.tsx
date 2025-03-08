@@ -24,7 +24,7 @@ export const SearchInput = () => {
 	};
 
 	return (
-		<div className="flex-1 flex items-center justify-center">
+		<div className="flex-1 flex items-center justify-center m-2">
 			<form className="relative max-w-[720px] w-full" onSubmit={handleSubmit}>
 				<Input
 					value={value}

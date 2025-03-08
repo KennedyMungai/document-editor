@@ -1,8 +1,11 @@
+import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 
 export const get = query({
-	handler: async (ctx) => await ctx.db.query("documents").collect(),
+	args: { paginationOpts: paginationOptsValidator },
+	handler: async (ctx, args) =>
+		await ctx.db.query("documents").paginate(args.paginationOpts),
 });
 
 export const create = mutation({

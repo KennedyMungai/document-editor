@@ -1,3 +1,4 @@
+import { DocumentsTable } from "~/app/(home)/documents-table";
 import { Navbar } from "~/app/(home)/navbar";
 import { TemplatesGallery } from "~/app/(home)/templates-gallery";
 
@@ -9,6 +10,7 @@ const HomePage = () => {
 			</div>
 			<div className="mt-16">
 				<TemplatesGallery />
+				<DocumentsTable />
 			</div>
 		</div>
 	);

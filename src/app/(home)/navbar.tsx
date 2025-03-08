@@ -6,7 +6,7 @@ import { SearchInput } from "~/app/(home)/search-input";
 export const Navbar = () => {
 	return (
 		<nav className="flex items-center justify-between size-full">
-			<div className="flex gap-3 items-center shrink-0 pr-6">
+			<div className="md:flex gap-3 items-center shrink-0 pr-6 hidden">
 				<Link href="/">
 					<Image src={"/icon.svg"} alt="Logo" width={36} height={36} />
 				</Link>
