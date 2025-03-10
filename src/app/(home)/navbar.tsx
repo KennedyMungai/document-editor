@@ -15,7 +15,12 @@ export const Navbar = () => {
 			<SearchInput />
 			<div className="flex gap-3 items-center">
 				<div className="hidden md:flex">
-					<OrganizationSwitcher />
+					<OrganizationSwitcher
+						afterCreateOrganizationUrl={"/"}
+						afterLeaveOrganizationUrl={"/"}
+						afterSelectOrganizationUrl={"/"}
+						afterSelectPersonalUrl={"/"}
+					/>
 				</div>
 				<UserButton />
 			</div>
