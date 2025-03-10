@@ -244,8 +244,8 @@ export const Navbar = () => {
 			</div>
 			<div className="flex gap-3 items-center">
 				<div className="hidden md:flex">
-					<Inbox />
 					<Avatars />
+					<Inbox />
 					<OrganizationSwitcher
 						afterCreateOrganizationUrl={"/"}
 						afterLeaveOrganizationUrl={"/"}
