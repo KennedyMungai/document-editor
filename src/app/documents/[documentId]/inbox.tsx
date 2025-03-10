@@ -16,9 +16,12 @@ export const Inbox = () => {
 	return (
 		<ClientSideSuspense
 			fallback={
-				<Button variant={"ghost"} className="relative" size={"icon"} disabled>
-					<BellIcon className="size-5" />
-				</Button>
+				<>
+					<Button variant={"ghost"} className="relative" size={"icon"} disabled>
+						<BellIcon className="size-5" />
+					</Button>
+					<Separator orientation="vertical" className="h-6" />
+				</>
 			}>
 			<InboxMenu />
 		</ClientSideSuspense>
