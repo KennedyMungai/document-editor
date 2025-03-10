@@ -7,6 +7,7 @@ import {
 } from "@liveblocks/react/suspense";
 import { useParams } from "next/navigation";
 import { ReactNode } from "react";
+import { FullScreenLoader } from "~/components/fullscreen-loader";
 
 export function Room({ children }: { children: ReactNode }) {
 	const { documentId } = useParams();
@@ -14,7 +15,8 @@ export function Room({ children }: { children: ReactNode }) {
 	return (
 		<LiveblocksProvider authEndpoint={"/api/liveblocks-auth"} throttle={16}>
 			<RoomProvider id={documentId as string}>
-				<ClientSideSuspense fallback={<div>Loading…</div>}>
+				<ClientSideSuspense
+					fallback={<FullScreenLoader label="Room loading..." />}>
 					{children}
 				</ClientSideSuspense>
 			</RoomProvider>
