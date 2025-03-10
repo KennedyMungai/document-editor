@@ -1,5 +1,6 @@
 "use client";
 
+import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
 import { Color } from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
@@ -19,12 +20,15 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import ImageResize from "tiptap-extension-resize-image";
 import { Ruler } from "~/app/documents/[documentId]/ruler";
+import { Threads } from "~/app/documents/[documentId]/threads";
 import { FontSizeExtension } from "~/extensions/font-size";
 import { LineHeightExtension } from "~/extensions/line-height";
 import { useEditorStore } from "~/store/use-editor-store";
 
 export const Editor = () => {
 	const { setEditor } = useEditorStore();
+
+	const liveblocks = useLiveblocksExtension();
 
 	const editor = useEditor({
 		editorProps: {
@@ -35,7 +39,9 @@ export const Editor = () => {
 			},
 		},
 		extensions: [
-			StarterKit,
+			StarterKit.configure({
+				history: false,
+			}),
 			TaskItem.configure({
 				nested: true,
 			}),
@@ -64,6 +70,7 @@ export const Editor = () => {
 			}),
 			FontSizeExtension,
 			LineHeightExtension,
+			liveblocks,
 		],
 		onCreate: ({ editor }) => {
 			setEditor(editor);
@@ -97,6 +104,7 @@ export const Editor = () => {
 			<Ruler />
 			<div className="min-w-max flex justify-center w-[816px] py-4 print:py-0 mx-auto print:w-full print:min-w-0">
 				<EditorContent editor={editor} />
+				<Threads editor={editor} />
 			</div>
 		</div>
 	);

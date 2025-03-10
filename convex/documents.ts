@@ -88,7 +88,9 @@ export const removeById = mutation({
 		if (!document) throw new ConvexError("Document not found");
 
 		const isOwner = document.ownerId === user.subject;
-		const isOrganizationMember = document.organizationId === organizationId;
+		const isOrganizationMember = !!(
+			document.organizationId && document.organizationId === organizationId
+		);
 
 		if (!isOwner && !isOrganizationMember)
 			throw new ConvexError("Unauthorized");
@@ -113,11 +115,18 @@ export const updateById = mutation({
 		if (!document) throw new ConvexError("Document not found");
 
 		const isOwner = document.ownerId === user.subject;
-		const isOrganizationMember = document.organizationId === organizationId;
+		const isOrganizationMember = !!(
+			document.organizationId && document.organizationId === organizationId
+		);
 
 		if (!isOwner && !isOrganizationMember)
 			throw new ConvexError("Unauthorized");
 
 		return await ctx.db.patch(args.documentId, { title: args.title });
 	},
+});
+
+export const getById = query({
+	args: { id: v.id("documents") },
+	handler: async (ctx, { id }) => await ctx.db.get(id),
 });
