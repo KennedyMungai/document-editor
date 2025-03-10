@@ -31,7 +31,10 @@ type Props = { initialContent?: string };
 export const Editor = ({ initialContent }: Props) => {
 	const { setEditor } = useEditorStore();
 
-	const liveblocks = useLiveblocksExtension({ initialContent });
+	const liveblocks = useLiveblocksExtension({
+		initialContent,
+		offlineSupport_experimental: true,
+	});
 
 	const leftMargin = useStorage((root) => root.leftMargin);
 	const rightMargin = useStorage((root) => root.rightMargin);
