@@ -43,7 +43,7 @@ export const RenameDialog = ({ children, documentId, initialTitle }: Props) => {
 	return (
 		<Dialog open={isOpen} onOpenChange={setIsOpen}>
 			<DialogTrigger asChild>{children}</DialogTrigger>
-			<DialogContent>
+			<DialogContent onClick={(e) => e.stopPropagation()}>
 				<form onSubmit={onSubmit}>
 					<DialogHeader>
 						<DialogTitle>Rename Document</DialogTitle>
