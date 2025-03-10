@@ -1,6 +1,7 @@
 "use client";
 
 import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
+import { useStorage } from "@liveblocks/react";
 import { Color } from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
@@ -30,12 +31,15 @@ export const Editor = () => {
 
 	const liveblocks = useLiveblocksExtension();
 
+	const leftMargin = useStorage((root) => root.leftMargin);
+	const rightMargin = useStorage((root) => root.rightMargin);
+
 	const editor = useEditor({
 		editorProps: {
 			attributes: {
 				class:
 					"focus:outline-none border print:border-0 bg-white border-[#C7C7C7]/40 focus:border-blue-500/50 flex flex-col min-h-[1054px] w-[816px] py-10 pr-14 cursor-text shadow-md print:shadow-none transition-colors duration-150",
-				style: "padding-left: 56px; padding-right: 56px",
+				style: `padding-left: ${leftMargin ?? 56}px; padding-right: ${rightMargin ?? 56}px`,
 			},
 		},
 		extensions: [
