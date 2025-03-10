@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { Building2Icon, CircleUserIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { SiGoogledocs } from "react-icons/si";
 import { ProjectOptions } from "~/app/(home)/project-options";
 import { TableCell, TableRow } from "~/components/ui/table";
@@ -10,12 +11,20 @@ type Props = {
 };
 
 export const DocumentRow = ({ document }: Props) => {
+	const router = useRouter();
+
 	const onNewTabClick = (id: Id<"documents">) => {
 		window.open(`/documents/${id}`, "_blank");
 	};
 
+	const onRowClick = (id: Id<"documents">) => {
+		router.push(`/documents/${id}`);
+	};
+
 	return (
-		<TableRow className="cursor-pointer">
+		<TableRow
+			className="cursor-pointer"
+			onClick={() => onRowClick(document._id)}>
 			<TableCell className="w-[50px]">
 				<SiGoogledocs className="size-6 fill-blue-500" />
 			</TableCell>
