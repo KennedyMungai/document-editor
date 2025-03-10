@@ -1,4 +1,4 @@
-import { UserButton } from "@clerk/nextjs";
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { SearchInput } from "~/app/(home)/search-input";
@@ -13,7 +13,12 @@ export const Navbar = () => {
 				<h3 className="text-xl">Docs</h3>
 			</div>
 			<SearchInput />
-			<UserButton />
+			<div className="flex gap-3 items-center">
+				<div className="hidden md:flex">
+					<OrganizationSwitcher />
+				</div>
+				<UserButton />
+			</div>
 		</nav>
 	);
 };
