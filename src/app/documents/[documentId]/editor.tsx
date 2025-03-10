@@ -22,6 +22,7 @@ import StarterKit from "@tiptap/starter-kit";
 import ImageResize from "tiptap-extension-resize-image";
 import { Ruler } from "~/app/documents/[documentId]/ruler";
 import { Threads } from "~/app/documents/[documentId]/threads";
+import { LEFT_MARGIN_DEFAULT, RIGHT_MARGIN_DEFAULT } from "~/constants/margins";
 import { FontSizeExtension } from "~/extensions/font-size";
 import { LineHeightExtension } from "~/extensions/line-height";
 import { useEditorStore } from "~/store/use-editor-store";
@@ -44,7 +45,7 @@ export const Editor = ({ initialContent }: Props) => {
 			attributes: {
 				class:
 					"focus:outline-none border print:border-0 bg-white border-[#C7C7C7]/40 focus:border-blue-500/50 flex flex-col min-h-[1054px] w-[816px] py-10 pr-14 cursor-text shadow-md print:shadow-none transition-colors duration-150",
-				style: `padding-left: ${leftMargin ?? 56}px; padding-right: ${rightMargin ?? 56}px`,
+				style: `padding-left: ${leftMargin ?? LEFT_MARGIN_DEFAULT}px; padding-right: ${rightMargin ?? RIGHT_MARGIN_DEFAULT}px`,
 			},
 		},
 		extensions: [
