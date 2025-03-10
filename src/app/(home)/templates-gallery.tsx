@@ -39,7 +39,7 @@ export const TemplatesGallery = () => {
 				<h3 className="font-medium">Start a new document</h3>
 				<Carousel opts={{ align: "start" }} plugins={[WheelGesturesPlugin()]}>
 					<CarouselContent className="-ml-4">
-						{templates.map(({ id, imageUrl, label }) => (
+						{templates.map(({ id, imageUrl, label, initialContent }) => (
 							<CarouselItem
 								key={id}
 								className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 2xl:basis-[14.285714%] pl-4">
@@ -51,7 +51,7 @@ export const TemplatesGallery = () => {
 									<button
 										disabled={isCreating}
 										// TODO: Add the proper initial content for templates
-										onClick={() => onTemplateClick(label, "")}
+										onClick={() => onTemplateClick(label, initialContent)}
 										style={{
 											backgroundImage: `url(${imageUrl})`,
 											backgroundSize: "cover",
