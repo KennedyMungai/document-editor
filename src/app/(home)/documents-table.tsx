@@ -13,11 +13,14 @@ import {
 	TableRow,
 } from "~/components/ui/table";
 import { api } from "../../../convex/_generated/api";
+import { useSearchParam } from "~/hooks/use-search-param";
 
 export const DocumentsTable = () => {
+	const [search] = useSearchParam();
+
 	const { results, status, loadMore, isLoading } = usePaginatedQuery(
 		api.documents.get,
-		{},
+		{ search },
 		{ initialNumItems: 5 },
 	);
 
