@@ -8,8 +8,9 @@ import {
 import { useParams } from "next/navigation";
 import { ReactNode, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { getUsers } from "~/app/documents/[documentId]/actions";
+import { getDocuments, getUsers } from "~/app/documents/[documentId]/actions";
 import { FullScreenLoader } from "~/components/fullscreen-loader";
+import { Id } from "../../../../convex/_generated/dataModel";
 
 type User = { id: string; name: string; avatar: string };
 
@@ -64,7 +65,14 @@ export function Room({ children }: { children: ReactNode }) {
 
 				return filteredUsers.map((user) => user.id);
 			}}
-			resolveRoomsInfo={() => []}>
+			resolveRoomsInfo={async ({ roomIds }) => {
+				const documents = await getDocuments(roomIds as Id<"documents">[]);
+
+				return documents.map((document) => ({
+					id: document.id,
+					name: document.name,
+				}));
+			}}>
 			<RoomProvider id={documentId as string}>
 				<ClientSideSuspense
 					fallback={<FullScreenLoader label="Room loading..." />}>
