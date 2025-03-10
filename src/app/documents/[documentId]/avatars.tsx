@@ -48,7 +48,7 @@ const AvatarStack = () => {
 					))}
 				</div>
 			</div>
-			<Separator orientation="horizontal" />
+			<Separator orientation="vertical" className="h-6" />
 		</>
 	);
 };
