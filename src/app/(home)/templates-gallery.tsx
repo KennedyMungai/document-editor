@@ -4,6 +4,7 @@ import { useMutation } from "convex/react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import {
 	Carousel,
 	CarouselContent,
@@ -24,7 +25,11 @@ export const TemplatesGallery = () => {
 	const onTemplateClick = (title: string, initialContent: string) => {
 		setIsCreating(true);
 		create({ title, initialContent })
-			.then((documentId) => router.push(`/documents/${documentId}`))
+			.then((documentId) => {
+				router.push(`/documents/${documentId}`);
+				toast.success("Document created");
+			})
+			.catch(() => toast.error("Something went wrong"))
 			.finally(() => setIsCreating(false));
 	};
 
