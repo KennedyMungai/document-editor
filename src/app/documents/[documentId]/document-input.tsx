@@ -1,10 +1,12 @@
+import { useStatus } from "@liveblocks/react";
 import { useMutation } from "convex/react";
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
-import { BsCloudCheck } from "react-icons/bs";
+import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 import { toast } from "sonner";
 import { useDebounce } from "~/hooks/use-debounce";
 import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
+import { LoaderIcon } from "lucide-react";
 
 type Props = {
 	title: string;
@@ -12,8 +14,9 @@ type Props = {
 };
 
 export const DocumentInput = ({ id, title }: Props) => {
-	const [value, setValue] = useState(title);
+	const status = useStatus();
 
+	const [value, setValue] = useState(title);
 	const [isError, setIsError] = useState(false);
 	const [isPending, setIsPending] = useState(false);
 	const [isEditing, setIsEditing] = useState(false);
@@ -52,6 +55,11 @@ export const DocumentInput = ({ id, title }: Props) => {
 			.finally(() => setIsPending(false));
 	};
 
+	const showLoader =
+		isPending || status === "connecting" || status === "reconnecting";
+
+	const showError = status === "disconnected";
+
 	return (
 		<div className="flex items-center gap-2">
 			{isEditing ? (
@@ -79,8 +87,11 @@ export const DocumentInput = ({ id, title }: Props) => {
 					{value}
 				</span>
 			)}
-
-			<BsCloudCheck />
+			{!showError && !showLoader && <BsCloudCheck className="size-4" />}
+			{showLoader && (
+				<LoaderIcon className="size-4 animate-spin text-muted-foreground" />
+			)}
+			{showError && <BsCloudSlash className="size-4" />}
 		</div>
 	);
 };
