@@ -1,5 +1,6 @@
 "use client";
 
+import { OrganizationSwitcher, UserButton } from "@clerk/nextjs";
 import {
 	BoldIcon,
 	FileIcon,
@@ -238,6 +239,17 @@ export const Navbar = () => {
 						</Menubar>
 					</div>
 				</div>
+			</div>
+			<div className="flex gap-3 items-center">
+				<div className="hidden md:flex">
+					<OrganizationSwitcher
+						afterCreateOrganizationUrl={"/"}
+						afterLeaveOrganizationUrl={"/"}
+						afterSelectOrganizationUrl={"/"}
+						afterSelectPersonalUrl={"/"}
+					/>
+				</div>
+				<UserButton />
 			</div>
 		</nav>
 	);
