@@ -33,10 +33,11 @@ export const RenameDialog = ({ children, documentId, initialTitle }: Props) => {
 		e.preventDefault();
 		setIsRenaming(true);
 
-		rename({ documentId, title: title.trim() ?? "Untitled" }).finally(() => {
-			setIsRenaming(false);
-			setIsOpen(false);
-		});
+		rename({ documentId, title: title.trim() ?? "Untitled" })
+			.then(() => setIsOpen(false))
+			.finally(() => {
+				setIsRenaming(false);
+			});
 	};
 
 	return (
