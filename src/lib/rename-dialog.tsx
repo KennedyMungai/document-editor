@@ -16,6 +16,7 @@ import {
 import { Input } from "~/components/ui/input";
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
+import { useRouter } from "next/navigation";
 
 type Props = {
 	documentId: Id<"documents">;
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export const RenameDialog = ({ children, documentId, initialTitle }: Props) => {
+	const router = useRouter();
 	const rename = useMutation(api.documents.updateById);
 
 	const [isRenaming, setIsRenaming] = useState(false);
@@ -38,6 +40,7 @@ export const RenameDialog = ({ children, documentId, initialTitle }: Props) => {
 			.then(() => {
 				setIsOpen(false);
 				toast.success("Document renamed");
+				router.refresh();
 			})
 			.catch(() => toast.error("Something went wrong"))
 			.finally(() => {

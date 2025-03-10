@@ -16,6 +16,7 @@ import {
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 type Props = {
 	documentId: Id<"documents">;
@@ -23,6 +24,8 @@ type Props = {
 };
 
 export const RemoveDialog = ({ children, documentId }: Props) => {
+	const router = useRouter();
+
 	const remove = useMutation(api.documents.removeById);
 
 	const [isRemoving, setIsRemoving] = useState(false);
@@ -51,7 +54,10 @@ export const RemoveDialog = ({ children, documentId }: Props) => {
 							e.stopPropagation();
 							setIsRemoving(true);
 							remove({ documentId })
-								.then(() => toast.success("Document removed"))
+								.then(() => {
+									toast.success("Document removed");
+									router.push("/");
+								})
 								.catch(() => toast.error("Something went wrong"))
 								.finally(() => setIsRemoving(false));
 						}}>
