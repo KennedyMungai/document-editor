@@ -12,8 +12,8 @@ import {
 	TableHeader,
 	TableRow,
 } from "~/components/ui/table";
-import { api } from "../../../convex/_generated/api";
 import { useSearchParam } from "~/hooks/use-search-param";
+import { api } from "../../../convex/_generated/api";
 
 export const DocumentsTable = () => {
 	const [search] = useSearchParam();
