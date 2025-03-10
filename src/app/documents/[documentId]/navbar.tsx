@@ -24,6 +24,7 @@ import Link from "next/link";
 import { BsFilePdf } from "react-icons/bs";
 import { Avatars } from "~/app/documents/[documentId]/avatars";
 import { DocumentInput } from "~/app/documents/[documentId]/document-input";
+import { Inbox } from "~/app/documents/[documentId]/inbox";
 import {
 	Menubar,
 	MenubarContent,
@@ -243,6 +244,7 @@ export const Navbar = () => {
 			</div>
 			<div className="flex gap-3 items-center">
 				<div className="hidden md:flex">
+					<Inbox />
 					<Avatars />
 					<OrganizationSwitcher
 						afterCreateOrganizationUrl={"/"}
