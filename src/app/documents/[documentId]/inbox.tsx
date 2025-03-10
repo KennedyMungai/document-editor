@@ -1,7 +1,7 @@
 "use client";
 
 import { ClientSideSuspense } from "@liveblocks/react";
-import { InboxNotificationList } from "@liveblocks/react-ui";
+import { InboxNotification, InboxNotificationList } from "@liveblocks/react-ui";
 import { useInboxNotifications } from "@liveblocks/react/suspense";
 import { BellIcon } from "lucide-react";
 import { Button } from "~/components/ui/button";
@@ -36,7 +36,14 @@ const InboxMenu = () => {
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="w-auto">
 				{inboxNotifications.length > 0 ? (
-					<InboxNotificationList></InboxNotificationList>
+					<InboxNotificationList>
+						{inboxNotifications.map((notification) => (
+							<InboxNotification
+								key={notification.id}
+								inboxNotification={notification}
+							/>
+						))}
+					</InboxNotificationList>
 				) : (
 					<div className="p-2 w-[400px] text-center text-sm text-muted-foreground">
 						No notifications
