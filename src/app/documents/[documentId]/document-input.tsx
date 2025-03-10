@@ -1,4 +1,9 @@
+import { useMutation } from "convex/react";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { BsCloudCheck } from "react-icons/bs";
+import { toast } from "sonner";
+import { useDebounce } from "~/hooks/use-debounce";
+import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
 
 type Props = {
@@ -7,9 +12,74 @@ type Props = {
 };
 
 export const DocumentInput = ({ id, title }: Props) => {
+	const [value, setValue] = useState(title);
+
+	const [isError, setIsError] = useState(false);
+	const [isPending, setIsPending] = useState(false);
+	const [isEditing, setIsEditing] = useState(false);
+
+	const inputRef = useRef<HTMLInputElement>(null);
+
+	const mutate = useMutation(api.documents.updateById);
+
+	const debouncedUpdate = useDebounce((newValue: string) => {
+		if (newValue === title) return;
+
+		setIsPending(true);
+		mutate({ documentId: id, title: newValue })
+			.then(() => toast.success("Document renamed"))
+			.catch(() => toast.error("Something went wrong"))
+			.finally(() => setIsPending(false));
+	});
+
+	const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+		const newValue = e.target.value;
+		setValue(newValue);
+
+		debouncedUpdate(newValue);
+	};
+
+	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+
+		setIsPending(true);
+		mutate({ documentId: id, title: value })
+			.then(() => {
+				toast.success("Document renamed");
+				setIsEditing(false);
+			})
+			.catch(() => toast.error("Something went wrong"))
+			.finally(() => setIsPending(false));
+	};
+
 	return (
 		<div className="flex items-center gap-2">
-			<span className="text-lg px-1.5 cursor-pointer truncate">{title}</span>
+			{isEditing ? (
+				<form className="relative w-fit max-w-[50ch]" onSubmit={handleSubmit}>
+					<span className="invisible whitespace-pre px-1.5">
+						{value || " "}
+					</span>
+					<input
+						ref={inputRef}
+						value={value}
+						onChange={onChange}
+						onBlur={() => setIsEditing(false)}
+						className="absolute inset-0 text-lg text-black px-1.5 bg-transparent truncate"
+					/>
+				</form>
+			) : (
+				<span
+					className="text-lg px-1.5 cursor-pointer truncate"
+					onClick={() => {
+						setIsEditing(true);
+						setTimeout(() => {
+							inputRef.current?.focus();
+						}, 0);
+					}}>
+					{value}
+				</span>
+			)}
+
 			<BsCloudCheck />
 		</div>
 	);
