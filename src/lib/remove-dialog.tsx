@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/alert-dialog";
 import { api } from "../../convex/_generated/api";
 import { Id } from "../../convex/_generated/dataModel";
+import { toast } from "sonner";
 
 type Props = {
 	documentId: Id<"documents">;
@@ -49,7 +50,9 @@ export const RemoveDialog = ({ children, documentId }: Props) => {
 						onClick={(e) => {
 							e.stopPropagation();
 							setIsRemoving(true);
-							remove({ documentId }).finally(() => setIsRemoving(false));
+							remove({ documentId })
+								.catch(() => toast.error("Something went wrong"))
+								.finally(() => setIsRemoving(false));
 						}}>
 						Delete
 					</AlertDialogAction>
