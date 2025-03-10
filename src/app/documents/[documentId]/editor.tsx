@@ -1,7 +1,7 @@
 "use client";
 
-import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
 import { useStorage } from "@liveblocks/react";
+import { useLiveblocksExtension } from "@liveblocks/react-tiptap";
 import { Color } from "@tiptap/extension-color";
 import FontFamily from "@tiptap/extension-font-family";
 import Heading from "@tiptap/extension-heading";
@@ -26,10 +26,12 @@ import { FontSizeExtension } from "~/extensions/font-size";
 import { LineHeightExtension } from "~/extensions/line-height";
 import { useEditorStore } from "~/store/use-editor-store";
 
-export const Editor = () => {
+type Props = { initialContent?: string };
+
+export const Editor = ({ initialContent }: Props) => {
 	const { setEditor } = useEditorStore();
 
-	const liveblocks = useLiveblocksExtension();
+	const liveblocks = useLiveblocksExtension({ initialContent });
 
 	const leftMargin = useStorage((root) => root.leftMargin);
 	const rightMargin = useStorage((root) => root.rightMargin);
