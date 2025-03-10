@@ -51,6 +51,7 @@ export const RemoveDialog = ({ children, documentId }: Props) => {
 							e.stopPropagation();
 							setIsRemoving(true);
 							remove({ documentId })
+								.then(() => toast.success("Document removed"))
 								.catch(() => toast.error("Something went wrong"))
 								.finally(() => setIsRemoving(false));
 						}}>
